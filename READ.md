@@ -1,85 +1,59 @@
-# COMP-5011 Assignment 1 – Linear Regression on Housing Prices
+# Housing Prices Prediction with Linear Regression (Normal Equation)
 
-## Overview
+## Project Overview
+This project implements Linear Regression from scratch using the **Normal Equation** to predict housing prices. The dataset used is the [Housing Prices Dataset](https://www.kaggle.com/datasets/yasserh/housing-prices-dataset) from Kaggle.
 
-This assignment implements Linear Regression from scratch using Python and NumPy to predict housing prices based on a set of features. The goal is to understand the fundamentals of Linear Regression, data preprocessing, and model evaluation.
+The goal is to:
+- Preprocess the dataset (handle missing values, encode categorical variables, scale numeric features).
+- Implement Linear Regression without relying on scikit-learn’s regression models.
+- Train and test the model.
+- Evaluate the model using common regression metrics.
+
+
+## Requirements
+Make sure the following libraries are installed:
+
+```bash
+pip install pandas numpy scikit-learn matplotlib seaborn
+```
 
 ## Dataset
+Download the dataset from Kaggle:
+[Housing Prices Dataset](https://www.kaggle.com/datasets/yasserh/housing-prices-dataset)
 
-**Source:** Kaggle Housing Prices Dataset
+Place the file `Housing.csv` in the project root directory.
 
-**Features used:**
-- `area` – Area in square feet
-- `bedrooms` – Number of bedrooms
-- `bathrooms` – Number of bathrooms
-- `hotwaterheating` – Hot water heating (yes/no)
-- `airconditioning` – Air conditioning (yes/no)
+## How to Run
+To run the project in Google Colab:
 
-**Target variable:**
-- `price` – Price of the house in dollars
+1. Upload the Jupyter notebook file (e.g., `LR-Student_AMOABENG.ipynb`) and `Housing.csv` to your Google Drive.
+2. Open the notebook in [Google Colab](https://colab.research.google.com/).
+3. Run all cells in order to execute the workflow.
 
-## Project Structure
+The script will:
+- Load and clean the dataset.
+- Perform exploratory data analysis (EDA).
+- Train the model using the Normal Equation.
+- Make predictions on the test set.
+- Evaluate the model using MSE, MAE, and R².
 
-```
-5011-A1-YourLastName/
-│
-├── LR-YourLastName.py        # Python code implementing the assignment
-├── Assignment1_Report.pdf    # Detailed report with analysis, plots, and explanations
-└── README.md                 # This file
-```
+## Output
+Sample console output includes:
 
-## Steps Performed
-
-### Data Preprocessing
-
-- Loaded the dataset using pandas.
-- Explored the dataset using `.info()`, `.head()`, and `.describe()`.
-- Checked and handled missing values:
-  - Numeric columns → median imputation.
-  - Categorical columns → mode imputation.
-- Scaled numeric features using `StandardScaler`.
-
-### Exploratory Data Analysis
-
-- Visualized relationships between features and price using:
-  - Scatter plots for numeric features.
-  - Box plots for categorical features.
-  - Correlation heatmap for numeric features and target.
-
-### Linear Regression Implementation
-
-- Encoded categorical variables (`yes` → 1, `no` → 0).
-- Split the data into training (80%) and testing (20%) sets.
-- Implemented Linear Regression manually using NumPy and the Normal Equation.
-- Fitted the model on training data and predicted prices for the test set.
-
-### Model Evaluation
-
-- Calculated evaluation metrics:
+- Dataset summary and missing values report.
+- Model parameters (theta).
+- Shapes of training and test splits.
+- First 5 predicted vs actual prices.
+- Evaluation metrics:
   - Mean Squared Error (MSE)
   - Mean Absolute Error (MAE)
   - R² Score
-- Compared predicted vs. actual prices.
 
-## How to Run
-
-1. Ensure you have the required Python libraries installed:
-   ```
-   pip install pandas numpy matplotlib seaborn scikit-learn
-   ```
-2. Place the `Housing.csv` dataset in the same folder as the Python script.
-3. Run the notebook or Python script:
-   ```
-   python LR-YourLastName.py
-   ```
-
-**Outputs will include:**
-- Parameter values (theta) for Linear Regression
-- Predicted vs actual prices
-- Evaluation metrics
-
-## Notes
-
-- All coding and analysis were done manually without using sklearn's Linear Regression for fitting, except for evaluation and splitting.
-- Normal Equation was used to compute the optimal weights.
-- Scaling numeric features improves convergence and ensures fair contribution of all features.
+## Project Structure
+```
+.
+├── LR-Student_AMOABENG.ipynb      # Main script with preprocessing, training, and evaluation
+├── Housing.csv                    # Dataset (download from Kaggle)
+├── README.md                      # Project instructions (this file)
+└── AssignmentReport.pdf           # Detailed project report
+```
